@@ -1,13 +1,14 @@
-from dօtenv import load_dotenv
-from openAi import OpenAI
+from dotenv import load_dotenv
+from openai import OpenAI
 
 load_dotenv()
-client = openAi()
+client = OpenAI()
 
-user_prompt = input("Enter your prompt")
+user_prompt = input("Enter your prompt: ")
 
-responce = client.responce.create(
-    modal="gpt-50-nano",
-    input="write me a short story  about a group of coders from armenia"
+response = client.responses.create(
+    model="gpt-5-nano",
+    input=user_prompt
 )
-print(responce.output_text)
+
+print(response.output_text)
